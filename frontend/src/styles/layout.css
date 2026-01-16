@@ -1,0 +1,291 @@
+/* =========================
+   Global Reset & Fonts
+========================= */
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #34393f;
+}
+
+/* =========================
+   App Structure
+========================= */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* =========================
+   Header
+========================= */
+.header {
+  position: fixed;      /* keeps the header always at the top */
+  top: 0;
+  left: 0;
+  width: 100%;          /* full width */
+  z-index: 1000;        /* on top of everything */
+  background: #1e293b;  /* keep your current background */
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* optional shadow */
+}
+
+/* Left Section */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-left h2 {
+  margin: 0;
+}
+
+/* Menu button */
+.menu-btn {
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Center Section: Search Bar */
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  width: 60%;
+  max-width: 400px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+  font-size: 0.9rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.search-input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.search-input:focus {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* Pill-shaped toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  border-radius: 34px;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+.switch input:checked + .slider {
+  background-color: #1e293b;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* =========================
+   Sidebar Dropdown Menu
+========================= */
+.sidebar-dropdown {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 220px;
+  height: 100vh;
+  background: #0f172a;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.4);
+  transition: left 0.3s ease;
+  z-index: 300;
+}
+
+.sidebar-dropdown.open {
+  left: 0;
+}
+
+.sidebar-dropdown a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  background: #1e293b;
+  transition: 0.2s;
+}
+
+.sidebar-dropdown a:hover {
+  background: #334155;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  align-self: flex-end;
+  cursor: pointer;
+}
+
+/* Overlay behind sidebar */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 250;
+}
+
+/* =========================
+   Main Area
+========================= */
+.main {
+  display: flex;
+  flex: 1;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 12px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #1e293b;
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.sidebar a:hover {
+  background: #334155;
+  transform: translateX(4px);
+}
+
+/* Content Area */
+.content {
+  flex: 1;
+  padding: 25px;
+}
+
+.main, .content {
+  padding-top: 60px; 
+}
+
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 12px;
+  }
+
+  .header-left h2 {
+    font-size: 1.2rem;
+  }
+
+  /* Footer */
+  .footer {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  /* Stack layout vertically */
+  .main {
+    flex-direction: column;
+  }
+
+  /* Sidebar horizontal menu on mobile */
+  .sidebar {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .sidebar ul {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .sidebar li {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  .content {
+    padding: 15px;
+  }
+}
+
+
+

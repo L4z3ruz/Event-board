@@ -1,0 +1,38 @@
+
+
+.events-masonry {
+  display: flex;
+  width: 100%;
+  padding: 20px; 
+  box-sizing: border-box;
+}
+
+
+.events-masonry-column {
+  padding-left: 20px;
+  background-clip: padding-box;
+  box-sizing: border-box;
+}
+
+
+.events-masonry-column > .event-card-link {
+  margin-bottom: 30px;
+}
+
+@media (max-width: 1200px) {
+  .events-masonry-column {
+    padding-left: 15px;
+  }
+  .events-masonry-column > .event-card-link {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .events-masonry-column {
+    padding-left: 10px;
+  }
+  .events-masonry-column > .event-card-link {
+    margin-bottom: 12px;
+  }
+}

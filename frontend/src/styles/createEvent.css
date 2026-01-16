@@ -1,0 +1,122 @@
+.create-event-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.create-event-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text-color, #111);
+}
+
+.create-event-form label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--text-color, #111);
+  font-size: 0.9rem;
+}
+
+.create-event-form input,
+.create-event-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  background: rgba(255,255,255,0.8);
+  font-size: 0.9rem;
+}
+
+.create-event-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.create-event-form input:focus,
+.create-event-form textarea:focus {
+  outline: none;
+  border-color: #1e293b;
+  box-shadow: 0 0 5px rgba(30,41,59,0.5);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 10px;
+  background: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover {
+  background: #334155;
+}
+
+/* Dark mode */
+body.dark .create-event-container {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+body.dark .create-event-form input,
+body.dark .create-event-form textarea {
+  background: rgba(255,255,255,0.1);
+  color: #f1f5f9;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+body.dark .submit-btn {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+body.dark .submit-btn:hover {
+  background: #e2e8f0;
+}
+
+/* Form + preview layout */
+.create-event-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.create-event-form {
+  flex: 1 1 400px;
+}
+
+.event-preview {
+  flex: 1 1 300px;
+}
+
+.event-preview h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--text-color, #111);
+}
+
+/* Adjust preview card to match existing event-card styling */
+.event-preview .event-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  flex-direction: column;
+}
+

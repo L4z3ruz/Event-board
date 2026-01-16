@@ -1,0 +1,44 @@
+/* LIGHT mode (default) */
+body {
+  background: #f4f6f8;
+  color: #111827;
+}
+
+/* DARK mode */
+body.dark {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Cards and containers adapt */
+body.dark .event-card {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+body.dark .event-card .date,
+body.dark .event-card .location,
+body.dark .event-card .description {
+  color: #cbd5e1;
+}
+
+body.dark .header {
+  background: #111827;
+}
+
+body.dark .footer {
+  background: #111827;
+}
+
+body.dark .sidebar-dropdown {
+  background: #111827;
+}
+
+body.dark .sidebar-dropdown a {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+body.dark .sidebar-dropdown a:hover {
+  background: #334155;
+}
